@@ -1,7 +1,9 @@
 const mongoose = require('mongoose');
 
+mongoose.set('sanitizeFilter', true);
+
 async function main(){
-    await mongoose.connect('mongodb://localhost:27017/getapet')
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/getapet')
     console.log('Connect to Mongoose server')
 }
 
