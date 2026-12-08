@@ -9,7 +9,7 @@ const getUserByToken = async (token) => {
         return
     }
     
-    const decoded = jwt.verify(token, "TranquilLlama$42JumpS3cure");
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
 
     const UserId = decoded.id
 

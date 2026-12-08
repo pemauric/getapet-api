@@ -4,7 +4,7 @@ const createUserToken = async (user, req, res ) => {
     const token = jwt.sign({
         name : user.name,
         id : user._id
-    }, "TranquilLlama$42JumpS3cure");
+    }, process.env.JWT_SECRET, { algorithm: 'HS256', expiresIn: '7d' });
 
     res.status(201).json({
         message: 'Token created successfully', 

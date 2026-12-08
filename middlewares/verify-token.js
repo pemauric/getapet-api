@@ -16,7 +16,7 @@ const verifyToken = (req, res, next) => {
     }
 
     try {
-        const verified = jwt.verify(token,"TranquilLlama$42JumpS3cure");
+        const verified = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
         req.user = verified
 
         next();

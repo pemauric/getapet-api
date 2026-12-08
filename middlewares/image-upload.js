@@ -22,6 +22,7 @@ const imageStorage = multer.diskStorage({
 
 const imageUpload = multer({
     storage: imageStorage,
+    limits: { fileSize: 5 * 1024 * 1024 },
     fileFilter(req, file, cb) {
     if (!file.originalname.match(/\.(png|jpg)$/)) {
         return cb(new Error("Por favor, envie apenas png ou jpg!"));
